@@ -1,5 +1,5 @@
 ---
-# 이 파일은 수정하지 마세요. 내용은 data/profile.yml 과 publication.bib 에서 자동으로 채워집니다.
+# 이 파일은 수정하지 마세요. 내용은 data/profile.yml 에서 자동으로 채워집니다.
 ---
 {% assign p = site.data.profile %}
 <!DOCTYPE html>
@@ -29,7 +29,7 @@
         {% if p.scholar %}<a href="{{ p.scholar }}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">{% include icons/scholar.svg %}</a>{% endif %}
         {% if p.orcid %}<a href="{{ p.orcid }}" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID">{% include icons/orcid.svg %}</a>{% endif %}
         {% if p.linkedin %}<a href="{{ p.linkedin }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">{% include icons/linkedin.svg %}</a>{% endif %}
-        {% if p.cv_pdf %}<a class="pdf" href="{{ p.cv_pdf | relative_url }}" target="_blank" rel="noopener">CV (PDF)</a>{% endif %}
+        <button type="button" class="pdf-btn" onclick="window.print()" title="PDF로 저장">Save as PDF</button>
       </div>
     </div>
   </header>
@@ -52,11 +52,20 @@
   </section>
   {% endif %}
 
-  <!-- ===== Publications (from publication.bib) ===== -->
+  <!-- ===== Publications ===== -->
+  {% if p.publications %}
   <section>
     <h2>Publications</h2>
-    {% bibliography %}
+    {% for pub in p.publications %}
+    <div class="pub">
+      <div class="pub-title">
+        {% if pub.link %}<a href="{{ pub.link }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+      </div>
+      <div class="pub-meta">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }} ({{ pub.year }}). <em>{{ pub.venue }}</em>.</div>
+    </div>
+    {% endfor %}
   </section>
+  {% endif %}
 
   <!-- ===== Projects ===== -->
   {% if p.projects %}

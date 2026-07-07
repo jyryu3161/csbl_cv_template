@@ -1,6 +1,6 @@
 # =============================================================
 #  이 파일만 수정하면 CV가 완성됩니다. (약 5분)
-#  논문은 이 파일이 아니라 루트의 publication.bib 에서 관리합니다.
+#  프로필 사진은 assets/profile.jpg 로 교체하세요.
 # =============================================================
 
 # ---- 기본 정보 ----
@@ -14,7 +14,6 @@ github: your-github                        # 아이디만 (예: kimminsu)
 scholar: https://scholar.google.com/       # 전체 URL
 orcid: https://orcid.org/                  # 전체 URL
 linkedin:                                  # 예: https://linkedin.com/in/your-id
-cv_pdf: /assets/cv.pdf                     # 이력서 PDF (없으면 비워두세요)
 
 # ---- 자기소개 (3~5줄, 100~150단어 권장) ----
 about: >
@@ -27,6 +26,20 @@ research:
   - AI Drug Discovery
   - Systems Biology
   - Bioinformatics
+
+# ---- 논문 (최신순) ----
+# authors 안에서 본인 이름을 강조하려면 **이름** 처럼 별표 두 개로 감싸세요.
+publications:
+  - authors: "**Kim, C.**, Lee, Y., & Park, M."
+    year: 2026
+    title: "A Deep Learning Framework for AI-Driven Drug Discovery"
+    venue: "Bioinformatics, 42(1), 1-10"
+    link: "https://doi.org/..."       # 없으면 비워두세요
+  - authors: "**Kim, C.**, & Park, M."
+    year: 2025
+    title: "Predicting Cancer Drug Targets via Graph Neural Networks"
+    venue: "Proc. Int. Conf. on Systems Biology, 123-130"
+    link:
 
 # ---- 학력 (최신순) ----
 education:
