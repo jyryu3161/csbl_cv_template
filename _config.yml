@@ -1,0 +1,63 @@
+title: "Your Name"
+tagline: "Ph.D. Student, Computational Systems Biology Lab"
+email: "you@example.com"
+description: >-
+  연구실 공식 CV 템플릿 (Computational Systems Biology Lab).
+  Use this template 버튼으로 복제 후 개인 정보만 수정하세요.
+
+url: "https://username.github.io"
+baseurl: ""
+
+# ---- Contact / Social links (leave blank to hide the icon) ----
+github_username: "username"
+scholar_id: ""            # Google Scholar user id, e.g. AbCdEfGAAAAJ
+orcid_id: ""              # e.g. 0000-0000-0000-0000
+linkedin_username: ""
+
+# ---- Navigation (edit labels/order here if needed) ----
+nav:
+  - title: Home
+    url: /
+  - title: Publications
+    url: /publications/
+  - title: Projects
+    url: /projects/
+  - title: Education
+    url: /education/
+  - title: Awards
+    url: /awards/
+  - title: Skills
+    url: /skills/
+
+# ---- Research interests shown on Home ----
+research_interests:
+  - AI Drug Discovery
+  - Systems Biology
+  - Bioinformatics
+
+permalink: pretty
+
+markdown: kramdown
+plugins:
+  - jekyll-scholar
+
+scholar:
+  style: apa
+  locale: en
+  source: ./_bibliography
+  bibliography: publication.bib
+  sort_by: year
+  order: descending
+  group_by: year
+  group_order: descending
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - node_modules
+  - vendor

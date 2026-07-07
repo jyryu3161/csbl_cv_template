@@ -1,0 +1,27 @@
+<div class="contact-icons">
+  {% if site.email %}
+  <a href="mailto:{{ site.email }}" title="Email" aria-label="Email">
+    {% include icons/email.svg %}
+  </a>
+  {% endif %}
+  {% if site.github_username %}
+  <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+    {% include icons/github.svg %}
+  </a>
+  {% endif %}
+  {% if site.scholar_id %}
+  <a href="https://scholar.google.com/citations?user={{ site.scholar_id }}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
+    {% include icons/scholar.svg %}
+  </a>
+  {% endif %}
+  {% if site.orcid_id %}
+  <a href="https://orcid.org/{{ site.orcid_id }}" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID">
+    {% include icons/orcid.svg %}
+  </a>
+  {% endif %}
+  {% if site.linkedin_username %}
+  <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+    {% include icons/linkedin.svg %}
+  </a>
+  {% endif %}
+</div>
