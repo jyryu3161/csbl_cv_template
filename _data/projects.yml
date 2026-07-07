@@ -1,8 +1,0 @@
-# 최근 것부터 위에 작성하세요.
-- year: 2026
-  title: AI Drug Discovery
-  description: 딥러닝 기반 신약 후보 물질 스크리닝 파이프라인 개발.
-
-- year: 2025
-  title: Cancer Target Prediction
-  description: 그래프 신경망을 이용한 암 표적 유전자 예측 모델 개발.

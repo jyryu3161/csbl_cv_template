@@ -1,5 +1,6 @@
-name: Build and deploy site
+name: Build and deploy CV
 
+# 이 파일은 수정하지 마세요. main 브랜치에 push하면 자동으로 빌드/배포됩니다.
 on:
   push:
     branches: ["main"]
@@ -17,17 +18,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      LC_ALL: C.UTF-8
+      LANG: C.UTF-8
     steps:
       - uses: actions/checkout@v4
-
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.2"
           bundler-cache: true
-
       - name: Build with Jekyll
         run: bundle exec jekyll build --destination ./_site
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site

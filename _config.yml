@@ -1,55 +1,30 @@
-title: "Your Name"
-tagline: "Ph.D. Student, Computational Systems Biology Lab"
-email: "you@example.com"
-description: >-
-  연구실 공식 CV 템플릿 (Computational Systems Biology Lab).
-  Use this template 버튼으로 복제 후 개인 정보만 수정하세요.
+# =============================================================
+#  사이트 설정 파일 — 학생은 이 파일을 수정할 필요가 없습니다.
+#  수정하는 파일은 아래 4개뿐입니다.
+#    1) data/profile.yml   (기본 정보 · 학력 · 프로젝트 · 수상 · 기술)
+#    2) assets/profile.jpg (프로필 사진)
+#    3) assets/cv.pdf      (이력서 PDF)
+#    4) publication.bib    (논문 목록 · Google Scholar에서 BibTeX 내보내기)
+# =============================================================
 
+title: CV
 url: "https://username.github.io"
 baseurl: ""
 
-# ---- Contact / Social links (leave blank to hide the icon) ----
-github_username: "username"
-scholar_id: ""            # Google Scholar user id, e.g. AbCdEfGAAAAJ
-orcid_id: ""              # e.g. 0000-0000-0000-0000
-linkedin_username: ""
+# 학생 정보는 _data 대신 data/ 폴더에서 읽습니다.
+data_dir: data
 
-# ---- Navigation (edit labels/order here if needed) ----
-nav:
-  - title: Home
-    url: /
-  - title: Publications
-    url: /publications/
-  - title: Projects
-    url: /projects/
-  - title: Education
-    url: /education/
-  - title: Awards
-    url: /awards/
-  - title: Skills
-    url: /skills/
-
-# ---- Research interests shown on Home ----
-research_interests:
-  - AI Drug Discovery
-  - Systems Biology
-  - Bioinformatics
-
-permalink: pretty
-
-markdown: kramdown
+# 논문은 루트의 publication.bib 를 자동으로 읽어 렌더링합니다.
 plugins:
   - jekyll-scholar
 
 scholar:
   style: apa
   locale: en
-  source: ./_bibliography
+  source: .
   bibliography: publication.bib
   sort_by: year
   order: descending
-  group_by: year
-  group_order: descending
 
 sass:
   style: compressed
@@ -59,5 +34,4 @@ exclude:
   - Gemfile.lock
   - README.md
   - LICENSE
-  - node_modules
   - vendor

@@ -1,0 +1,68 @@
+# =============================================================
+#  이 파일만 수정하면 CV가 완성됩니다. (약 5분)
+#  논문은 이 파일이 아니라 루트의 publication.bib 에서 관리합니다.
+# =============================================================
+
+# ---- 기본 정보 ----
+name: Your Name
+position: PhD Student
+affiliation: Computational Systems Biology Lab
+email: your@email.com
+
+# ---- 링크 (비워두면 해당 아이콘이 표시되지 않습니다) ----
+github: your-github                        # 아이디만 (예: kimminsu)
+scholar: https://scholar.google.com/       # 전체 URL
+orcid: https://orcid.org/                  # 전체 URL
+linkedin:                                  # 예: https://linkedin.com/in/your-id
+cv_pdf: /assets/cv.pdf                     # 이력서 PDF (없으면 비워두세요)
+
+# ---- 자기소개 (3~5줄, 100~150단어 권장) ----
+about: >
+  Computational Systems Biology 연구실 대학원생입니다.
+  머신러닝과 생물학을 잇는 데이터 기반 모델을 연구하며,
+  재현 가능한 오픈 연구 소프트웨어 개발에 관심이 있습니다.
+
+# ---- 연구 관심 (최대 5개) ----
+research:
+  - AI Drug Discovery
+  - Systems Biology
+  - Bioinformatics
+
+# ---- 학력 (최신순) ----
+education:
+  - period: "2024 - Present"
+    degree: "Ph.D. in Bioinformatics"
+    school: "Your University"
+  - period: "2022 - 2024"
+    degree: "M.S. in Systems Biology"
+    school: "Your University"
+  - period: "2018 - 2022"
+    degree: "B.S. in Life Sciences"
+    school: "Your University"
+
+# ---- 프로젝트 (최신순) ----
+projects:
+  - year: 2026
+    title: "AI Drug Discovery"
+    desc: "딥러닝 기반 신약 후보 물질 스크리닝 파이프라인 개발."
+  - year: 2025
+    title: "Cancer Target Prediction"
+    desc: "그래프 신경망을 이용한 암 표적 유전자 예측 모델 개발."
+
+# ---- 수상 / 장학 (최신순) ----
+awards:
+  - year: 2025
+    title: "Best Poster Award"
+    meta: "International Conference on Systems Biology"
+  - year: 2024
+    title: "Graduate Scholarship"
+    meta: "Your University"
+
+# ---- 보유 기술 ----
+skills:
+  - Python
+  - R
+  - Linux
+  - PyTorch
+  - Docker
+  - Nextflow

@@ -1,0 +1,112 @@
+---
+# 이 파일은 수정하지 마세요. 내용은 data/profile.yml 과 publication.bib 에서 자동으로 채워집니다.
+---
+{% assign p = site.data.profile %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.name }} · CV</title>
+  <meta name="description" content="{{ p.name }} — {{ p.position }}, {{ p.affiliation }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<main class="cv">
+
+  <!-- ===== Header ===== -->
+  <header class="head">
+    <img class="avatar" src="{{ '/assets/profile.jpg' | relative_url }}" alt="{{ p.name }}">
+    <div class="head-info">
+      <h1>{{ p.name }}</h1>
+      <p class="position">{{ p.position }}{% if p.affiliation %} · {{ p.affiliation }}{% endif %}</p>
+      <div class="links">
+        {% if p.email %}<a href="mailto:{{ p.email }}" title="Email" aria-label="Email">{% include icons/email.svg %}</a>{% endif %}
+        {% if p.github %}<a href="https://github.com/{{ p.github }}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">{% include icons/github.svg %}</a>{% endif %}
+        {% if p.scholar %}<a href="{{ p.scholar }}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">{% include icons/scholar.svg %}</a>{% endif %}
+        {% if p.orcid %}<a href="{{ p.orcid }}" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID">{% include icons/orcid.svg %}</a>{% endif %}
+        {% if p.linkedin %}<a href="{{ p.linkedin }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">{% include icons/linkedin.svg %}</a>{% endif %}
+        {% if p.cv_pdf %}<a class="pdf" href="{{ p.cv_pdf | relative_url }}" target="_blank" rel="noopener">CV (PDF)</a>{% endif %}
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== About ===== -->
+  {% if p.about %}
+  <section>
+    <h2>About</h2>
+    <p>{{ p.about }}</p>
+  </section>
+  {% endif %}
+
+  <!-- ===== Research Interests ===== -->
+  {% if p.research %}
+  <section>
+    <h2>Research Interests</h2>
+    <ul class="tags">
+      {% for r in p.research %}<li>{{ r }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <!-- ===== Publications (from publication.bib) ===== -->
+  <section>
+    <h2>Publications</h2>
+    {% bibliography %}
+  </section>
+
+  <!-- ===== Projects ===== -->
+  {% if p.projects %}
+  <section>
+    <h2>Projects</h2>
+    {% for item in p.projects %}
+    <div class="row">
+      <div class="year">{{ item.year }}</div>
+      <div class="body"><strong>{{ item.title }}</strong>{% if item.desc %}<span class="meta">{{ item.desc }}</span>{% endif %}</div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <!-- ===== Education ===== -->
+  {% if p.education %}
+  <section>
+    <h2>Education</h2>
+    {% for item in p.education %}
+    <div class="row">
+      <div class="year">{{ item.period }}</div>
+      <div class="body"><strong>{{ item.degree }}</strong>{% if item.school %}<span class="meta">{{ item.school }}</span>{% endif %}</div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <!-- ===== Awards ===== -->
+  {% if p.awards %}
+  <section>
+    <h2>Awards</h2>
+    {% for item in p.awards %}
+    <div class="row">
+      <div class="year">{{ item.year }}</div>
+      <div class="body"><strong>{{ item.title }}</strong>{% if item.meta %}<span class="meta">{{ item.meta }}</span>{% endif %}</div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <!-- ===== Skills ===== -->
+  {% if p.skills %}
+  <section>
+    <h2>Skills</h2>
+    <ul class="tags">
+      {% for s in p.skills %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+</main>
+</body>
+</html>
